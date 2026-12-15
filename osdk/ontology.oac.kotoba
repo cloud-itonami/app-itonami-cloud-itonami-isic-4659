@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4659
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.precisionmachinerywholesale.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4659")
+  (:iri-base "https://itonami.cloud/ns/precision-machinery-wholesale#")
+
+  (class :precision-machinery-wholesale/MachineOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:precision-machinery-wholesale/DomainGovernedArtifact])
+    (:primary-key :precision-machinery-wholesale/entityId)
+    (:required [:precision-machinery-wholesale/entityId :precision-machinery-wholesale/orderNumber :precision-machinery-wholesale/placedAt :precision-machinery-wholesale/requestedQuantity :precision-machinery-wholesale/totalAmount :precision-machinery-wholesale/isUrgent])
+    (:invariant "Every MachineOrder must have an associated ExportClassification with isMilitaryEndUse verified before dispatch.")
+    (:meaning "governor"))
+
+  (class :precision-machinery-wholesale/Counterparty
+    (:extends [:kotoba/Resource])
+    (:implements [:precision-machinery-wholesale/DomainGovernedArtifact])
+    (:primary-key :precision-machinery-wholesale/entityId)
+    (:required [:precision-machinery-wholesale/entityId :precision-machinery-wholesale/legalName :precision-machinery-wholesale/jurisdictionCode :precision-machinery-wholesale/registrationDate :precision-machinery-wholesale/creditScore :precision-machinery-wholesale/isSanctioned])
+    (:invariant "Counterparty.isSanctioned must be false and creditScore >= 60 before order acceptance.")
+    (:meaning "validator"))
+
+  (class :precision-machinery-wholesale/ExportClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:precision-machinery-wholesale/DomainGovernedArtifact])
+    (:primary-key :precision-machinery-wholesale/entityId)
+    (:required [:precision-machinery-wholesale/entityId :precision-machinery-wholesale/classificationCode :precision-machinery-wholesale/capabilityThreshold :precision-machinery-wholesale/isMilitaryEndUse :precision-machinery-wholesale/classifiedAt :precision-machinery-wholesale/reviewStatus])
+    (:invariant "ExportClassification.capabilityThreshold must not exceed the jurisdictional maximum for the target country.")
+    (:meaning "classifier"))
+
+  (class :precision-machinery-wholesale/DispatchRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:precision-machinery-wholesale/DomainGovernedArtifact])
+    (:primary-key :precision-machinery-wholesale/entityId)
+    (:required [:precision-machinery-wholesale/entityId :precision-machinery-wholesale/trackingNumber :precision-machinery-wholesale/shippedAt :precision-machinery-wholesale/weightKg :precision-machinery-wholesale/isDelivered :precision-machinery-wholesale/warehouseCode])
+    (:invariant "No DispatchRecord may be created for an order linked to a Counterparty with isSanctioned = true.")
+    (:meaning "gatekeeper"))
+
+  (class :precision-machinery-wholesale/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:precision-machinery-wholesale/DomainGovernedArtifact])
+    (:primary-key :precision-machinery-wholesale/entityId)
+    (:required [:precision-machinery-wholesale/entityId :precision-machinery-wholesale/invoiceNumber :precision-machinery-wholesale/settledAmount :precision-machinery-wholesale/settledAt :precision-machinery-wholesale/isFullyPaid :precision-machinery-wholesale/paymentMethod])
+    (:invariant "InvoiceSettlement.settledAmount must equal MachineOrder.totalAmount within tolerance when isFullyPaid is true.")
+    (:meaning "settler"))
+
+  (class :precision-machinery-wholesale/GovernancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:precision-machinery-wholesale/DomainGovernedArtifact])
+    (:primary-key :precision-machinery-wholesale/entityId)
+    (:required [:precision-machinery-wholesale/entityId :precision-machinery-wholesale/phaseName :precision-machinery-wholesale/startedAt :precision-machinery-wholesale/completedAt :precision-machinery-wholesale/isApproved :precision-machinery-wholesale/sequenceOrder])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the precision-machinery export governance workflow."))
+
+  (relation :precision-machinery-wholesale/orderPlacedByCounterparty
+    (:from :precision-machinery-wholesale/MachineOrder)
+    (:to :precision-machinery-wholesale/Counterparty)
+    (:foreign-key :precision-machinery-wholesale/entityId))
+
+  (relation :precision-machinery-wholesale/orderRequiresClassification
+    (:from :precision-machinery-wholesale/MachineOrder)
+    (:to :precision-machinery-wholesale/ExportClassification)
+    (:foreign-key :precision-machinery-wholesale/entityId))
+
+  (relation :precision-machinery-wholesale/orderDispatchedViaRecord
+    (:from :precision-machinery-wholesale/MachineOrder)
+    (:to :precision-machinery-wholesale/DispatchRecord)
+    (:foreign-key :precision-machinery-wholesale/entityId))
+
+  (relation :precision-machinery-wholesale/orderSettledByInvoice
+    (:from :precision-machinery-wholesale/MachineOrder)
+    (:to :precision-machinery-wholesale/InvoiceSettlement)
+    (:foreign-key :precision-machinery-wholesale/entityId))
+
+  (relation :precision-machinery-wholesale/orderGovernedByPhase
+    (:from :precision-machinery-wholesale/MachineOrder)
+    (:to :precision-machinery-wholesale/GovernancePhase)
+    (:foreign-key :precision-machinery-wholesale/entityId))
+
+  (action :precision-machinery-wholesale/register-machine-order
+    (:target :precision-machinery-wholesale/MachineOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new machine order record from counterparty intake."))
+
+  (action :precision-machinery-wholesale/classify-export-item
+    (:target :precision-machinery-wholesale/ExportClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply export-control classification to a machinery item."))
+
+  (action :precision-machinery-wholesale/dispatch-machinery
+    (:target :precision-machinery-wholesale/DispatchRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record physical dispatch of machinery to a counterparty."))
+
+  (action :precision-machinery-wholesale/settle-invoice
+    (:target :precision-machinery-wholesale/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record financial settlement against an invoice."))
+
+  (action :precision-machinery-wholesale/advance-governance-phase
+    (:target :precision-machinery-wholesale/GovernancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a governance phase to the next state in the workflow."))
+
+)

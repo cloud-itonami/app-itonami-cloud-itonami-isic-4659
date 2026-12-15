@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-465-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4659",
+  "ontologySha256": "4c0f68aed003939d3d67c3353334d0f4841e5b26da6f430d9f373f273b65858e",
+  "ontologyMetadataSha256": "2cd65cdd7244aba4fd6f7fa8c3a52bbbeafd48d478047700a9e6cb8e2774447f",
+  "sdkTreeSha256": "3da53ed242a165a2af38b1e9b822199ab96abb4a63b3937045d651a2bbc9fadd",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f9252b692f26910e161ea2c3b2e982f36552d1847200a902b57ec9e16a3dc58b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ec762e55706dc7f6fb016bef68cbe6012cb4cd42eae2bb217b03992eb909d61e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "db220b4b20bf2f8964004051dcad580afdafa8761e8b77b20b4a44c34f9b2bb5"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceGovernancePhase.ts",
+      "sha256": "30d3c9224f085f609141903577bc9dafc8dc5d54aebead527ec91f658483dd64"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyExportItem.ts",
+      "sha256": "41e14b804435cc63e1e6651749ff50beaaf21b97d2934f82f3b15731e97f476a"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchMachinery.ts",
+      "sha256": "bb2e161aa99f58a92c746c79541c7efc7e2c12cecb56dea40d7a8949b72de794"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMachineOrder.ts",
+      "sha256": "050d62c9519c5f43bc116bd17ed10e5721a9a25206eb1397221a939191d5fa22"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoice.ts",
+      "sha256": "07a405d45f17e40f7c90e119822b42379caeddd8892ccaef6c05b8b9ba15a818"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2838103406566e22bcf8cda94bd843ea9b2472ccabcf289a4fd53c0fccfe6f94"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "44ad762b4e9b7a4a7f8aeda8241d504106390334469f6de921db06cdc02d7d17"
+    },
+    {
+      "path": "sdk/ontology/objects/Counterparty.ts",
+      "sha256": "dc32a7a381c150ec0806dd322011f76120684373d55d6eabec4007ef2b753a04"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchRecord.ts",
+      "sha256": "8523f52eb0fe75530dc378841edc06ca2b1069aad3b76262d750d995cad3f260"
+    },
+    {
+      "path": "sdk/ontology/objects/ExportClassification.ts",
+      "sha256": "087c8b456feff6a579b7f6ec8f9a78f0eca53105ea66d4524966149923f5a0ee"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePhase.ts",
+      "sha256": "f32bad21ea515fa38715513fbb4b5f02360fa97404d332d3eefb5af4bceaffa1"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "b569b600ea1f5ddf7b83e30dcb7a8d3df34608632c3f0f19eef26cb491e7a8f4"
+    },
+    {
+      "path": "sdk/ontology/objects/MachineOrder.ts",
+      "sha256": "159984e4eff5213e14b0f42e54ff76a40c5840946263e4ef64daa705b441a4e7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
