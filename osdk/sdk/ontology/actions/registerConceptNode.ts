@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace classifyExportItem {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capabilityThreshold: {
-      displayName: 'CapabilityThreshold';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     classificationCode: {
       displayName: 'ClassificationCode';
@@ -23,11 +29,11 @@ export namespace classifyExportItem {
       nullable: false;
       type: 'string';
     };
-    classifiedAt: {
-      displayName: 'ClassifiedAt';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,12 +47,6 @@ export namespace classifyExportItem {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,14 +59,32 @@ export namespace classifyExportItem {
       nullable: false;
       type: 'string';
     };
-    isMilitaryEndUse: {
-      displayName: 'IsMilitaryEndUse';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'integer';
     };
-    reviewStatus: {
-      displayName: 'ReviewStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace classifyExportItem {
   };
 
   /**
-   * Apply export-control classification to a machinery item.
+   * Deterministically register a ISIC-4659 concept node from the official codebook.
    */
   export interface Params {
-    readonly capabilityThreshold: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly classificationCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly classifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMilitaryEndUse: ActionParam.PrimitiveType<'boolean'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly reviewStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace classifyExportItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply export-control classification to a machinery item.
+     * Deterministically register a ISIC-4659 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: classifyExportItem.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<classifyExportItem.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Apply export-control classification to a machinery item.
+ * Deterministically register a ISIC-4659 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} capabilityThreshold
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} classificationCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [classifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMilitaryEndUse
- * @param {ActionParam.PrimitiveType<"string">} [reviewStatus]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface classifyExportItem extends ActionDefinition<classifyExportItem.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'classifyExportItem';
-    description: 'Apply export-control classification to a machinery item.';
-    displayName: 'Classify Export Item';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-4659 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ExportClassification: {
+      Isic4659ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: classifyExportItem.ParamsDefinition;
-    rid: 'ri.action.classify-export-item';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'classify-export-item';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: classifyExportItem.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'classifyExportItem';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'classify-export-item';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const classifyExportItem: classifyExportItem = {
-  apiName: 'classifyExportItem',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'classify-export-item',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
